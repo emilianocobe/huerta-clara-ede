@@ -1,0 +1,136 @@
+/* Estilos del sitio.
+   Los colores y las letras se cambian SOLO acá, en :root. Al lado de cada par está
+   su contraste, medido con la fórmula de WCAG 2.2. El texto normal necesita 4,5:1 o más. */
+:root {
+  --color-texto: #1F2A1F;          /* sobre --color-fondo 14,90:1 · sobre --color-franja 13,52:1 */
+  --color-texto-suave: #4A574A;    /* sobre --color-fondo 7,63:1 */
+  --color-fondo: #FFFFFF;
+  --color-franja: #F1F5EF;
+  --color-accion: #2E6B3A;         /* botones y enlaces: sobre --color-fondo 6,40:1 · sobre --color-franja 5,81:1 */
+  --color-accion-texto: #FFFFFF;   /* sobre --color-accion 6,40:1 */
+  --color-accion-fuerte: #1F4D29;  /* el botón con el puntero encima */
+  --color-borde: #6F7D6F;          /* bordes de los campos, sobre --color-fondo 4,34:1 (necesita 3:1) */
+  --color-linea: #D5DED2;          /* líneas decorativas */
+  --color-aviso: #FFF4D6;
+  --color-error: #A32A1B;          /* sobre --color-fondo 7,23:1 */
+
+  --letra-titulos: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --letra-texto: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --radio: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--letra-texto);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+/* Medidas */
+.ancho { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+.angosto > * { max-width: 42rem; }
+section { padding-block: 3rem; }
+.franja { background: var(--color-franja); }
+
+/* Textos */
+h1, h2, h3 { font-family: var(--letra-titulos); line-height: 1.2; margin: 0 0 .75rem; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 1.5rem + 2.6vw, 3.25rem); letter-spacing: -.02em; }
+h2 { font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem); letter-spacing: -.01em; }
+h3 { font-size: 1.1875rem; }
+p { margin: 0 0 1rem; }
+p + h2, table + h2, .separado { margin-top: 2.25rem; }
+a { color: var(--color-accion); text-underline-offset: .2em; }
+img { display: block; max-width: 100%; height: auto; border-radius: var(--radio); }
+
+/* Foco visible: quien navega con el teclado ve siempre dónde está */
+:focus-visible { outline: 3px solid var(--color-texto); outline-offset: 3px; border-radius: 4px; }
+main:focus { outline: none; }
+
+.saltar {
+  position: absolute; left: 1rem; top: -4rem; z-index: 1;
+  padding: .75rem 1rem; background: var(--color-fondo);
+}
+.saltar:focus { top: 1rem; }
+
+/* Encabezado */
+.encabezado { border-bottom: 1px solid var(--color-linea); }
+.encabezado__fila {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .25rem 1.5rem; padding-block: .75rem;
+}
+.encabezado a { display: inline-block; padding-block: .5rem; }
+.encabezado__nombre { color: var(--color-texto); font-weight: 700; text-decoration: none; }
+.encabezado__nombre:hover { text-decoration: underline; }
+
+/* Botón */
+.boton {
+  display: inline-block; padding: .85rem 1.5rem; border: 0; border-radius: var(--radio);
+  background: var(--color-accion); color: var(--color-accion-texto);
+  font: inherit; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; cursor: pointer;
+}
+.boton:hover { background: var(--color-accion-fuerte); }
+.boton--borde { background: transparent; color: var(--color-accion); box-shadow: inset 0 0 0 2px var(--color-accion); }
+.boton--borde:hover { background: var(--color-accion); color: var(--color-accion-texto); }
+.boton:disabled { cursor: progress; background: var(--color-texto-suave); }
+
+/* Portada */
+.portada__grilla { display: grid; gap: 2rem; align-items: center; }
+.portada__bajada { font-size: 1.1875rem; color: var(--color-texto-suave); }
+
+/* Tarjetas y pasos */
+.tarjetas, .pasos { display: grid; gap: 1.25rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.tarjeta { padding: 1.5rem; border: 1px solid var(--color-linea); border-radius: var(--radio); }
+.tarjeta p, .pasos p { margin: 0; }
+.pasos { counter-reset: paso; }
+.pasos li { counter-increment: paso; padding-top: 1rem; border-top: 3px solid var(--color-accion); }
+.pasos li::before { content: counter(paso); display: block; margin-bottom: .25rem; color: var(--color-accion); font-size: 1.5rem; font-weight: 700; }
+
+/* Avisos */
+.aviso { padding: 1rem 1.25rem; border-left: 4px solid var(--color-texto); background: var(--color-aviso); }
+
+/* Preguntas */
+#preguntas h3 { margin-top: 1.75rem; margin-bottom: .25rem; }
+
+/* Formulario */
+.campo { margin-bottom: 1.25rem; }
+.campo label { display: block; margin-bottom: .35rem; font-weight: 700; }
+.campo input, .campo textarea {
+  width: 100%; padding: .75rem; border: 1px solid var(--color-borde); border-radius: 8px;
+  background: var(--color-fondo); color: inherit; font: inherit;
+}
+.campo textarea { resize: vertical; }
+.casilla { display: flex; gap: .75rem; align-items: flex-start; margin-bottom: 1.25rem; }
+.casilla input { flex: none; width: 1.5rem; height: 1.5rem; margin: .1rem 0 0; accent-color: var(--color-accion); }
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.error { margin: 1rem 0 0; color: var(--color-error); font-weight: 700; }
+.error:empty { display: none; }
+.error a { color: inherit; }
+
+/* Tablas (la página de privacidad lleva una) */
+table { width: 100%; margin-bottom: 1rem; border-collapse: collapse; font-size: 1rem; }
+th, td { padding: .6rem .5rem; border-bottom: 1px solid var(--color-linea); text-align: left; vertical-align: top; }
+
+/* Pie */
+.pie { border-top: 1px solid var(--color-linea); font-size: 1rem; }
+.pie__fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 2rem; padding-block: 1.25rem; }
+.pie p { margin: 0; }
+.pie a { display: inline-block; padding-block: .25rem; }
+
+/* Pantallas más anchas que un celular */
+@media (min-width: 48rem) {
+  section { padding-block: 4.5rem; }
+  .portada__grilla { grid-template-columns: 1.1fr .9fr; gap: 3.5rem; }
+  .tarjetas, .pasos { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

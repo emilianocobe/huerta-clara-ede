@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Huertas en el balcón en Rosario | Huerta Clara</title>
+  <meta name="description" content="Armamos tu huerta en el balcón en una visita, según el sol que te da, y te acompañamos 30 días. Para departamentos de Rosario.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+
+  <header class="encabezado">
+    <div class="ancho encabezado__fila">
+      <a class="encabezado__nombre" href="#inicio">Huerta Clara</a>
+      <a class="encabezado__enlace" href="#contacto">Contacto</a>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <section id="inicio" class="portada">
+      <div class="ancho portada__grilla">
+        <div>
+          <h1>Tu huerta en el balcón, lista en una visita</h1>
+          <p class="portada__bajada">Para departamentos de Rosario: te decimos qué plantar según tu sol y te acompañamos 30 días.</p>
+          <p><a class="boton" href="#contacto">Quiero mi visita</a></p>
+        </div>
+        <img src="img/balcon.webp" width="960" height="720"
+             alt="Ilustración de un balcón con una maceta larga de verdes, una planta de tomate y una regadera">
+      </div>
+    </section>
+
+    <section id="problema" class="franja">
+      <div class="ancho angosto">
+        <h2>El problema</h2>
+        <p>«Se me secó todo en enero y no sé qué hice mal.» Si vivís en un departamento de Rosario y ya probaste con macetas, es probable que te haya pasado algo parecido. Muchas veces no es falta de ganas: es que nadie te dijo qué plantar según el sol que te da.</p>
+      </div>
+    </section>
+
+    <section id="propuesta">
+      <div class="ancho">
+        <h2>Qué te llevás</h2>
+        <ul class="tarjetas">
+          <li class="tarjeta">
+            <h3>Una huerta para tu sol</h3>
+            <p>Miramos la orientación de tu balcón y cuántas horas de sol directo tiene.</p>
+          </li>
+          <li class="tarjeta">
+            <h3>Todo armado en una visita</h3>
+            <p>Vamos a tu balcón y dejamos las macetas y las plantas en su lugar.</p>
+          </li>
+          <li class="tarjeta">
+            <h3>Treinta días de acompañamiento</h3>
+            <p>Te vamos guiando durante el primer mes, para que no la abandones en el camino.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="franja">
+      <div class="ancho">
+        <h2>Cómo funciona</h2>
+        <ol class="pasos">
+          <li>
+            <h3>Pedís tu visita</h3>
+            <p>Completás el formulario y nos contás cómo es tu balcón.</p>
+          </li>
+          <li>
+            <h3>Miramos tu balcón</h3>
+            <p>Coordinamos un día, vemos el sol que tiene y te decimos qué conviene plantar.</p>
+          </li>
+          <li>
+            <h3>Tu huerta queda armada</h3>
+            <p>La dejamos lista y te acompañamos durante los primeros treinta días.</p>
+          </li>
+        </ol>
+        <p class="separado"><a class="boton" href="#contacto">Quiero mi visita</a></p>
+      </div>
+    </section>
+
+    <section id="prueba">
+      <div class="ancho angosto">
+        <h2>El primer balcón es el de Sofía</h2>
+        <p>Huerta Clara recién empieza. Por eso, lo que te mostramos es el balcón de quien la lleva adelante.</p>
+        <!-- Acá van las dos fotos de los clips de las lecciones 8 y 9: img/balcon-1.jpg e img/balcon-2.jpg. -->
+      </div>
+    </section>
+
+    <section id="preguntas" class="franja">
+      <div class="ancho angosto">
+        <h2>Preguntas frecuentes</h2>
+        <h3>¿Y si mi balcón tiene poco sol?</h3>
+        <p>Se puede igual. En la visita vemos cuántas horas de sol tiene y elegimos plantas que se lleven bien con eso.</p>
+        <h3>Ya probé una vez y se me secó todo. ¿Por qué ahora sería distinto?</h3>
+        <p>Porque partimos del sol de tu balcón y te acompañamos durante los primeros treinta días.</p>
+        <h3>¿Qué pasa después de que pido mi visita?</h3>
+        <p>Te respondemos en menos de 24 horas hábiles y coordinamos un día. Trabajamos solo en Rosario.</p>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="ancho angosto">
+        <h2>Pedí tu visita</h2>
+        <p>Contanos cómo es tu balcón. Todos los campos son obligatorios.</p>
+        <p class="aviso">Este sitio es un ejemplo: no dejes datos reales.</p>
+
+        <form id="formulario" method="post">
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required>
+          </div>
+
+          <div class="campo">
+            <label for="contacto-dato">Correo o WhatsApp</label>
+            <input id="contacto-dato" name="contacto" type="text" maxlength="150" required>
+          </div>
+
+          <div class="campo">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="4" maxlength="1000" required></textarea>
+          </div>
+
+          <!-- Dato que se guarda solo: desde qué parte del sitio llegó el mensaje. -->
+          <input type="hidden" name="pagina" value="inicio">
+
+          <!-- Campo trampa: las personas no lo ven; los robots lo completan y el envío se descarta. -->
+          <div class="trampa" aria-hidden="true">
+            <label for="sitio_web">Dejá este campo vacío</label>
+            <input id="sitio_web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="casilla">
+            <input id="acepta" name="acepta" type="checkbox" value="sí" required>
+            <label for="acepta">Acepto que Huerta Clara use estos datos solo para responder mi consulta. Ver la <a href="privacidad.html">política de privacidad</a>.</label>
+          </div>
+
+          <button class="boton" type="submit">Quiero mi visita</button>
+          <p id="formulario-error" class="error" role="alert"></p>
+          <noscript><p class="error">Para enviar el formulario, activá JavaScript en tu navegador.</p></noscript>
+        </form>
+
+        <h3 class="separado">¿Preferís escribirnos?</h3>
+        <p><a class="boton boton--borde" href="https://wa.me/5493410000000?text=Hola%2C%20vengo%20del%20sitio%20de%20Huerta%20Clara%20y%20quiero%20mi%20visita">Escribime por WhatsApp</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="ancho pie__fila">
+      <p>Huerta Clara · Sofía Demo · <a href="mailto:contacto@example.com">contacto@example.com</a></p>
+      <p><a href="privacidad.html">Privacidad</a></p>
+      <p>Sitio publicado con Cloudflare Pages</p>
+      <p>Caso ficticio: Huerta Clara es un ejemplo de Adaptaris</p>
+    </div>
+  </footer>
+
+  <script src="formulario.js"></script>
+</body>
+</html>
